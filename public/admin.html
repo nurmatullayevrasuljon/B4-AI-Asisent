@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARK AI — boshqaruv</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1b1b1b; --muted:#6b6b6b; --line:#ddd; --card:#f6f6f6; --acc:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --fg:#eee; --muted:#9a9a9a; --line:#333; --card:#222; } }
+  body { margin:0; font:15px system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:10px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; }
+  header h1 { font-size:17px; margin:0; flex:1; }
+  main { display:grid; grid-template-columns:minmax(260px,340px) 1fr; height:calc(100vh - 50px); }
+  @media (max-width:700px) { main { grid-template-columns:1fr; height:auto; } }
+  #list { overflow:auto; border-right:1px solid var(--line); }
+  .cust { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .cust:hover, .cust.sel { background:var(--card); }
+  .cust small { color:var(--muted); display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .badge { font-size:11px; padding:1px 6px; border-radius:8px; background:var(--card); border:1px solid var(--line); }
+  .lead-HOT { background:#ef444433; } .lead-WARM { background:#f59e0b22; }
+  .owner { background:#f59e0b33; }
+  #chat { display:flex; flex-direction:column; overflow:hidden; }
+  #bar { padding:10px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; }
+  #msgs { flex:1; overflow:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+  .m { max-width:80%; padding:7px 10px; border-radius:10px; background:var(--card); white-space:pre-wrap; word-break:break-word; }
+  .m.customer { align-self:flex-start; } .m.bot { align-self:flex-end; background:#2563eb26; } .m.owner { align-self:flex-end; background:#16a34a26; }
+  .m small { display:block; color:var(--muted); font-size:11px; margin-bottom:2px; }
+  button, input, select { font:inherit; padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  button { cursor:pointer; } button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  #login { padding:30px 14px; display:flex; gap:8px; }
+</style>
+</head>
+<body>
+<header><h1>MARK AI — mijozlar</h1><select id="lvl" hidden><option value="">Hammasi</option><option value="HOT">🔥 Yuqori ehtimol</option><option value="WARM">🌤 O'rta</option><option value="COLD">❄️ Past</option></select><input id="q" placeholder="Qidirish" hidden><button id="out" hidden>Chiqish</button></header>
+<div id="login"><input id="key" type="password" placeholder="ADMIN_API_KEY" autocomplete="off"><button class="primary" id="go">Kirish</button><span id="err"></span></div>
+<main id="app" hidden>
+  <div id="list"></div>
+  <div id="chat"><div id="bar"></div><div id="msgs"></div></div>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
