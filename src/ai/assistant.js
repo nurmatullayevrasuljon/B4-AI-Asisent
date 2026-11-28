@@ -188,7 +188,10 @@ function createAssistant({
     // "Qanday ranglar bor?" — umumiy savol: oldin tanlangan rang filtri olib tashlanadi, ro'yxat ko'rsatiladi
     const asksColorList = /ranglar|qanday rang|qaysi rang|какие цвета|какого цвета/.test(norm(message)) && !msgColor && !u.color;
     const color = u.color || (msgColor ? colorLabel(msgColor) : "") || (ctx && !asksColorList ? state.color : "");
-    Object.assign(facts, { brand, model: modelText, storageGb, color });
+    const asksModelList = /qanday model|qanaqa model|qaysi model|qanday telefon|qanaqa telefon|nimalar bor|qanday modell/.test(norm(message));
+
+    const effectiveModel = asksModelList ? "" : modelText;
+    Object.assign(facts, { brand: asksModelList ? "" : brand, model: effectiveModel, storageGb: asksModelList ? null : storageGb, color: asksModelList ? "" : color });
 
     // Chegirma, oxirgi narx yoki buyurtma: katalog narxidan chegirma hisoblamaymiz.
     // So'rovni egaga uzatamiz va mijozga javob vaqti/narxini va'da qilmaymiz.
@@ -244,7 +247,7 @@ function createAssistant({
     facts.budgetUsd = budgetUsd;
     // Model so'ralganda budjet faqat shu xabarda aytilgan bo'lsa javobga ta'sir qiladi (har javobda takrorlanmasin)
     const newBudget = u.budgetAmount ? budgetUsd : null;
-    const request = { brand, model: modelText, storageGb, budgetUsd: modelText ? newBudget : budgetUsd, colorAsked: !!msgColor, alternatives: [] };
+    const request = { brand: asksModelList ? "" : brand, model: effectiveModel, storageGb: asksModelList ? null : storageGb, budgetUsd: newBudget || budgetUsd, colorAsked: !!msgColor, alternatives: [] };
     if (modelText && newBudget && rate !== undefined) {
       // Budjetga mos BOSHQA modellar (faqat nomlari, narxsiz), budjetga eng yaqinlaridan boshlab
       const cands = [];
